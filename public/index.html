@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c35"><meta name="description" content="مختبر نقاء الميداني لتوثيق المسوحات والقياسات والملاحظات الميدانية">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/app.css">
+<title>مختبر نقاء الميداني</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">ن</div><div><strong>مختبر نقاء الميداني</strong><small>NAQAA FIELD LAB</small></div></div><span id="sync" class="pill">يعمل دون اتصال</span></header>
+<main>
+<section class="hero"><p class="eyebrow">إدارة العمل الميداني</p><h1>سجّل الميدان بدقة.</h1><p>أنشئ سجلًا للموقع، وثّق الإحداثيات والصور والقياسات، واحتفظ بتقاريرك على جهازك حتى عند انقطاع الإنترنت.</p><div class="hero-actions"><button id="newBtn" class="primary">＋ سجل ميداني جديد</button><button id="exportAll" class="ghost">تصدير السجلات</button></div></section>
+<section class="stats"><article><b id="count">0</b><span>إجمالي السجلات</span></article><article><b id="photos">0</b><span>الصور المرفقة</span></article><article><b id="located">0</b><span>مواقع محددة</span></article></section>
+<section class="panel" id="formPanel" hidden><div class="section-head"><div><p class="eyebrow">توثيق جديد</p><h2>بيانات المهمة الميدانية</h2></div><button id="closeForm" class="icon-btn" aria-label="إغلاق">×</button></div>
+<form id="fieldForm">
+<label>عنوان المهمة<input name="title" required maxlength="120" placeholder="مثال: مسح الموقع الشمالي"></label>
+<div class="two"><label>نوع العمل<select name="kind"><option>مسح ميداني</option><option>قياس جيوفيزيائي</option><option>فحص تربة</option><option>توثيق موقع</option><option>أخرى</option></select></label><label>اسم الباحث<input name="researcher" maxlength="100" placeholder="اسم المنفذ"></label></div>
+<label>وصف وملاحظات<textarea name="notes" rows="3" maxlength="5000" placeholder="اكتب الملاحظات والظروف الميدانية..."></textarea></label>
+<div class="two"><label>القياس / القيمة<input name="measurement" maxlength="100" placeholder="مثال: 2.4"></label><label>الوحدة<input name="unit" maxlength="30" placeholder="متر، أوم..."></label></div>
+<div class="location-box"><div><strong>إحداثيات الموقع</strong><small id="coords">لم يتم تحديد الموقع بعد</small></div><button type="button" id="gpsBtn" class="secondary">تحديد GPS</button></div>
+<label>صور ميدانية<input name="images" id="images" type="file" accept="image/*" capture="environment" multiple></label><small class="hint">تحفظ السجلات محليًا على هذا الجهاز. احتفظ بنسخة JSON احتياطية بانتظام.</small>
+<button class="primary wide" type="submit">حفظ السجل على الجهاز</button>
+</form></section>
+<section class="records"><div class="section-head"><div><p class="eyebrow">الأرشيف المحلي</p><h2>السجلات الميدانية</h2></div><span id="recordLabel" class="muted">0 سجل</span></div><div id="recordList" class="record-list"><div class="empty">لا توجد سجلات بعد. ابدأ بإنشاء أول سجل ميداني.</div></div></section>
+</main><footer>NAQAA FIELD LAB <span>•</span> إصدار تجريبي ميداني — البيانات محفوظة على جهازك</footer>
+<script src="/app.js" defer></script>
+</body></html>
