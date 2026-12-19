@@ -1,37 +1,26 @@
-# NAQAA Field Lab API
+# NAQAA Field Lab
 
-Backend API scaffold for the NAQAA Field Lab application.
+تطبيق ويب تقدمي (PWA) عربي لتوثيق الأعمال الميدانية، يعمل دون اتصال بعد أول تحميل.
 
-## Requirements
+## المكونات الحالية
+- Cloudflare Worker API: `GET /health` و`GET /api/v1/status`.
+- واجهة ميدانية عربية متجاوبة قابلة للتثبيت من المتصفح.
+- حفظ محلي باستخدام IndexedDB، وإرفاق صور، وقراءة GPS، وقياسات وملاحظات.
+- تصدير سجل منفرد أو نسخة احتياطية JSON.
+- Service Worker للتشغيل دون اتصال بعد الزيارة الأولى.
 
-- Node.js
-- npm
-- Cloudflare account
+## التطوير والفحص
+- Node.js 20+
+- `npm install`
+- `npm test`
+- `npm run check`
+- `npm run dev`
 
-## Install
+## النشر
+يتم نشر Worker والأصول الثابتة عبر Cloudflare باستخدام `npm run deploy` بعد تسجيل الدخول إلى حساب Cloudflare.
 
-`npm install`
+## حدود الإصدار الحالي
+هذا الإصدار لا يوفر بعد مزامنة سحابية أو حسابات مستخدمين أو صلاحيات أو قاعدة بيانات مشتركة أو خرائط GIS متقدمة أو معالجة علمية لبيانات GPR/ERT. السجلات محفوظة محليًا في المتصفح؛ تصدير JSON ضروري للنسخ الاحتياطي. لا توجد مدفوعات مفعلة. لا تستخدم هذا الإصدار كمنصة قياس علمي معتمدة قبل التحقق الميداني والمعايرة والمراجعة المتخصصة.
 
-## Local development
-
-`npm run dev`
-
-## Check the deployment build
-
-`npm run check`
-
-## Deploy to Cloudflare Workers
-
-`npx wrangler login`
-`npm run deploy`
-
-## Endpoints
-
-- GET /health
-- GET /api/v1/status
-
-## Production payment requirements
-
-Real USDT TRC20 payments remain disabled until server-side transaction
-verification, replay protection, and secure secret management are implemented
-and tested. Never store private wallet keys or API secrets in source code.
+## الخصوصية
+لا ترسل الواجهة الصور أو الإحداثيات إلى خادم. تحديد الموقع يتطلب إذن المستخدم وHTTPS. لا تضع مفاتيح أو أسرار في ملفات الواجهة.
